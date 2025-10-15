@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🎉 Feliz Cumpleaños Ana Zamora 🎂</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      height: 100vh;
+      overflow: hidden;
+      background: radial-gradient(circle at center, #000, #111);
+      font-family: 'Poppins', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      text-align: center;
+      color: #fff;
+    }
+
+    /* Imagen animada */
+    .photo {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url("anita%20zamora.jpg") no-repeat center center/cover;
+      filter: brightness(0.8);
+      opacity: 0;
+      animation: fadeCycle 10s infinite ease-in-out;
+      z-index: -1;
+    }
+
+    @keyframes fadeCycle {
+      0% { opacity: 0; transform: scale(0.9) rotate(-3deg); }
+      25% { opacity: 1; transform: scale(1.05) rotate(2deg); }
+      50% { opacity: 0; transform: scale(1.1) rotate(-2deg); }
+      75% { opacity: 1; transform: scale(1.05) rotate(1deg); }
+      100% { opacity: 0; transform: scale(0.9) rotate(-3deg); }
+    }
+
+    /* Mensaje principal */
+    .message {
+      position: relative;
+      z-index: 2;
+      padding: 15px;
+      max-width: 90%;
+      border-radius: 20px;
+      background: rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(6px);
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+    }
+
+    h1 {
+      font-size: 1.7em;
+      color: #ffd700;
+      text-shadow: 0 0 10px #fff, 0 0 20px #ffdf6c;
+      margin-bottom: 15px;
+      animation: glow 2s infinite alternate;
+    }
+
+    @keyframes glow {
+      0% { text-shadow: 0 0 5px #fff, 0 0 15px #ffdf6c; }
+      100% { text-shadow: 0 0 20px #fff, 0 0 40px #ffd700; }
+    }
+
+    /* Texto con efecto de escritura */
+    #typed {
+      font-size: 1em;
+      color: #fff;
+      text-align: justify;
+      white-space: pre-line;
+      border-right: 2px solid #ffd700;
+      padding-right: 5px;
+      animation: blink 0.7s infinite;
+    }
+
+    @keyframes blink {
+      0%, 50% { border-color: #ffd700; }
+      51%, 100% { border-color: transparent; }
+    }
+
+    /* Burbujas */
+    .bubble {
+      position: absolute;
+      bottom: -10px;
+      background: rgba(255, 255, 255, 0.4);
+      border-radius: 50%;
+      pointer-events: none;
+      animation: floatUp 5s ease-in forwards;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-110vh) scale(1.4); opacity: 0; }
+    }
+
+    /* Globos */
+    .balloon {
+      position: absolute;
+      bottom: -60px;
+      width: 30px;
+      height: 40px;
+      border-radius: 50% 50% 45% 45%;
+      background: radial-gradient(circle at 30% 30%, #ff6699, #cc3366);
+      animation: rise 6s ease-in forwards;
+    }
+
+    @keyframes rise {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(-120vh) rotate(10deg); opacity: 0; }
+    }
+
+    /* Fuegos artificiales */
+    .firework {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: white;
+      border-radius: 50%;
+      opacity: 0.8;
+      animation: explode 1s ease-out forwards;
+    }
+
+    @keyframes explode {
+      0% { transform: scale(1) translateY(0); opacity: 1; }
+      100% { transform: scale(1.5) translate(40px, -40px); opacity: 0; }
+    }
+
+    @media (max-width: 600px) {
+      h1 { font-size: 1.5em; }
+      #typed { font-size: 0.9em; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="photo"></div>
+
+  <div class="message">
+    <h1>🎉 ¡Feliz Cumpleaños, primita ana! 🎉</h1>
+    <p id="typed"></p>
+  </div>
+
+  <script>
+    // Texto del mensaje
+    const text = `¡Feliz cumpleaños, querida primucha!
+Hoy es un día muy especial porque celebramos tu vida, tu alegría y todo lo bonito que compartes con quienes te rodean.
+Aunque esta vez no podré acompañarte en persona, quiero que sepas que estoy pensando en ti y deseándote lo mejor desde la distancia.
+Espero que disfrutes cada momento de tu día, que sonrías mucho, que bailes, que rías y que te rodees de personas que te aprecian tanto como yo.
+Eres una persona llena de energía, de luz y de ganas de salir adelante, y por eso te mereces un cumpleaños increíble, lleno de recuerdos lindos, sorpresas y cosas buenas.
+¡Te deseo un año lleno de metas cumplidas, aventuras nuevas y momentos felices!
+Con mucho cariño, tu primucho Miguel 🎉`;
+
+    const typed = document.getElementById("typed");
+    let i = 0;
+
+    function typeWriter() {
+      if (i < text.length) {
+        typed.textContent += text.charAt(i);
+        i++;
+        setTimeout(typeWriter, 45);
+      }
+    }
+    window.onload = typeWriter;
+
+    // Crear burbujas
+    function createBubble() {
+      const bubble = document.createElement("div");
+      bubble.classList.add("bubble");
+      const size = Math.random() * 30 + 10;
+      bubble.style.width = `${size}px`;
+      bubble.style.height = `${size}px`;
+      bubble.style.left = `${Math.random() * 100}%`;
+      bubble.style.animationDuration = `${Math.random() * 3 + 3}s`;
+      document.body.appendChild(bubble);
+      setTimeout(() => bubble.remove(), 6000);
+    }
+
+    // Crear globos
+    function createBalloon() {
+      const balloon = document.createElement("div");
+      balloon.classList.add("balloon");
+      balloon.style.left = `${Math.random() * 90}%`;
+      balloon.style.background = `radial-gradient(circle at 30% 30%, hsl(${Math.random() * 360}, 80%, 70%), hsl(${Math.random() * 360}, 80%, 50%))`;
+      document.body.appendChild(balloon);
+      setTimeout(() => balloon.remove(), 7000);
+    }
+
+    // Crear fuegos artificiales
+    function createFirework() {
+      const fw = document.createElement("div");
+      fw.classList.add("firework");
+      fw.style.left = `${Math.random() * 100}%`;
+      fw.style.top = `${Math.random() * 80}%`;
+      fw.style.background = `hsl(${Math.random() * 360}, 100%, 70%)`;
+      document.body.appendChild(fw);
+      setTimeout(() => fw.remove(), 1000);
+    }
+
+    // Intervalos de animación
+    setInterval(createBubble, 400);
+    setInterval(createBalloon, 1200);
+    setInterval(createFirework, 600);
+  </script>
+
+</body>
+</html>
